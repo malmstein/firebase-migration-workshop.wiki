@@ -1,5 +1,11 @@
 ## Migrate from Mixpanel
 
+
+### Start by injecting the `MixpanelTracking` into the `Presenters`
+
+
+### Start by injecting the `MixpanelTracking` into the `Presenters`
+
     1. Start by injecting the `MixpanelTracking` into the `Presenters`
     2. Track some events like Login, List clicked, etc...
     3. Create Analytics interface
