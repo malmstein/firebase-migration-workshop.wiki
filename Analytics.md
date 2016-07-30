@@ -1,0 +1,12 @@
+## Migrate from Mixpanel
+
+    1. Start by injecting the ``MixpanelTracking`` into the `Presenters`
+    2. Track some events like Login, List clicked, etc...
+    3. Create Analytics interface
+    4. Provide Analytics interface in MainModule
+    5. Add Firebase Core Dependencies
+    6. Create FirebaseAnalytics
+    7. Replace MixPanel Analytics with FirebaseAnalytics
+    8. Replace Mixpanel Analytics tracking with Analytics tracking in Presenters
+    9. Run app
+    10. Check logs
