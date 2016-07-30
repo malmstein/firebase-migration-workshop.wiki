@@ -1,8 +1,26 @@
 ## Migrate from Mixpanel
 
+Start by injecting the `MixpanelTracking` into the `Presenters`
 
-### Start by injecting the `MixpanelTracking` into the `Presenters`
+Track some events like Login, List clicked, etc...
 
+```java
+analyticsTracking.trackEvent("Login @username");
+```
+
+Add an interface for the Analytics tracking"
+
+```java
+public interface AnalyticsTracking {
+   void trackEvent(String eventName);
+}
+
+@Provides
+@Singleton
+public AnalyticsTracking provideAnalytics(Context context) {
+   return new MixpanelAnalytics(context);
+}
+```
 
 ### Start by injecting the `MixpanelTracking` into the `Presenters`
 
