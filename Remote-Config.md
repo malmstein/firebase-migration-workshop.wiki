@@ -1,0 +1,1 @@
+## Change the detail screen text size
