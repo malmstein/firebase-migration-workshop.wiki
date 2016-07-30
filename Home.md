@@ -18,8 +18,7 @@ This Application is based on three Activities:
 
 * ``SuperHeroesActivity`` showing a list of super heroes with name, photo and a special badge if is part of the Avengers Team.
 
-![MainActivityScreenhot](https://github.com/malmstein/firebase-migration-workshop
-
+![MainActivityScreenhot][mainActivityScreenshot]
 * ``SuperHeroDetailActivity`` showing detailed information about a super hero like his or her name, photo and description.
 
 ![SuperHeroDetailActivityScreenshot][superHeroDetailActivityScreenshot]
