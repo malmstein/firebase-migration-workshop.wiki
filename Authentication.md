@@ -65,3 +65,4 @@ As per Firebase documentation, don't forget to add the `AuthStateListener`
     }
 ```
 
+Start the application now and login with Twitter again
