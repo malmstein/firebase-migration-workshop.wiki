@@ -8,3 +8,5 @@ twitter picture
  
 You either use [Firebase UI Auth](https://github.com/firebase/FirebaseUI-Android) or handle the Twitter login [manually](https://firebase.google.com/docs/auth/android/twitter-login)
 
+'compile 'com.google.firebase:firebase-auth:9.2.1''
+
