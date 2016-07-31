@@ -33,7 +33,7 @@ The application architecture, dependencies and configuration is ready to just st
 [espresso]: https://google.github.io/android-testing-support-library/docs/
 [dagger2]: http://google.github.io/dagger/
 [testDoubles]: http://www.martinfowler.com/bliki/TestDouble.html
-[applicationScreencast]: https://github.com/malmstein/KataSuperHeroesAndroid/blob/master/art/ApplicationScreencast.gif
+[applicationScreencast]: https://github.com/malmstein/firebase-migration-workshop/blob/migration_finish/art/screencast.gif
 [loginActivityScreenshot]: https://github.com/malmstein/firebase-migration-workshop/blob/migration_finish/art/login.png
 [mainActivityScreenshot]: https://github.com/malmstein/KataSuperHeroesAndroid/blob/master/art/MainActivityScreenshot.png
 [superHeroDetailActivityScreenshot]: https://github.com/malmstein/KataSuperHeroesAndroid/blob/master/art/SuperHeroDetailActivityScreenshot.png
