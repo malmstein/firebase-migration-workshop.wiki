@@ -8,5 +8,28 @@ twitter picture
  
 You either use [Firebase UI Auth](https://github.com/firebase/FirebaseUI-Android) or handle the Twitter login [manually](https://firebase.google.com/docs/auth/android/twitter-login)
 
-'compile 'com.google.firebase:firebase-auth:9.2.1''
+SuperHeroLoginPresenter
+```java
+   @Inject
+    AnalyticsTracking analyticsTracking;
+
+    private FirebaseAuth firebaseAuth;
+    private FirebaseAuth.AuthStateListener authStateListener;
+
+    @Inject
+    public SuperHeroLoginPresenter() {
+        this.firebaseAuth = FirebaseAuth.getInstance();
+        authStateListener = new FirebaseAuth.AuthStateListener() {
+            @Override
+            public void onAuthStateChanged(@NonNull FirebaseAuth firebaseAuth) {
+                FirebaseUser user = firebaseAuth.getCurrentUser();
+                if (user != null) {
+                    // User is signed in
+                } else {
+                    // User is signed out
+                }
+            }
+        };
+    }
+```
 
