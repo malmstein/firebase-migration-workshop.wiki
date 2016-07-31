@@ -1,4 +1,4 @@
-## What do we want to achieve?
+# What do we want to achieve?
 
 * Learn about Firebase and it's benefits
 * Practice the migration of services to the new Firebase platform
@@ -14,20 +14,21 @@ This repository contains an Android application to show Super Heroes information
 
 This Application is based on three Activities:
 
-* ``SuperHeroesLoginActivity`` logs the user into the application using a Twitter account
+`SuperHeroesLoginActivity` logs the user into the application using a Twitter account
 ![LoginActivityScreenhot][loginActivityScreenshot]
 
-* ``SuperHeroesActivity`` showing a list of super heroes with name, photo and a special badge if is part of the Avengers Team.
+`SuperHeroesActivity` showing a list of super heroes with name, photo and a special badge if is part of the Avengers Team.
 
 ![MainActivityScreenhot][mainActivityScreenshot]
-* ``SuperHeroDetailActivity`` showing detailed information about a super hero like his or her name, photo and description.
+* `SuperHeroDetailActivity` showing detailed information about a super hero like his or her name, photo and description.
 
 ![SuperHeroDetailActivityScreenshot][superHeroDetailActivityScreenshot]
 
+## Architecture
 
 The application architecture, dependencies and configuration is ready to just start writing tests. In this project you'll find  ``Dagger2`` configured to be able to replace production code with test doubles easily and Espresso to be able to interact with the application user interface.
 
-
+<img src="https://github.com/googlesamples/android-architecture/wiki/images/mvp-clean.png" alt="Diagram"/>
 
 [karumilogo]: https://cloud.githubusercontent.com/assets/858090/11626547/e5a1dc66-9ce3-11e5-908d-537e07e82090.png
 [espresso]: https://google.github.io/android-testing-support-library/docs/
