@@ -1,11 +1,26 @@
 ## Migrate from Mixpanel
 
-Start by injecting the `MixpanelTracking` into the `Presenters`
-
-Track some events like Login, List clicked, etc...
+Start by injecting the `MixpanelTracking` into the `Presenters` and track some events like Login, List clicked, etc...
 
 ```java
-analyticsTracking.trackEvent("Login @username");
+@Inject
+MixpanelTracking tracking;
+
+private void setupLogin() {
+   loginButton.setCallback(new Callback<TwitterSession>() {
+       @Override
+       public void success(Result<TwitterSession> result) {
+           tracking.trackEvent("login successful");
+           SuperHeroesActivity.open(SuperHeroesLoginActivity.this);
+       }
+
+       @Override
+       public void failure(TwitterException exception) {
+           tracking.trackEvent("login failure");
+           Snackbar.make(loginButton, exception.getLocalizedMessage(), Snackbar.LENGTH_LONG).show();
+       }
+   });
+}
 ```
 
 Add an interface for the Analytics tracking
