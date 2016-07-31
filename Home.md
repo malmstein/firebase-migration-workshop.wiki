@@ -15,6 +15,7 @@ This repository contains an Android application to show Super Heroes information
 This Application is based on three Activities:
 
 * ``SuperHeroesLoginActivity`` logs the user into the application using a Twitter account
+![LoginActivityScreenhot][loginActivityScreenshot]
 
 * ``SuperHeroesActivity`` showing a list of super heroes with name, photo and a special badge if is part of the Avengers Team.
 
@@ -27,34 +28,13 @@ This Application is based on three Activities:
 The application architecture, dependencies and configuration is ready to just start writing tests. In this project you'll find  ``Dagger2`` configured to be able to replace production code with test doubles easily and Espresso to be able to interact with the application user interface.
 
 
-## Tasks
-
-Your task as Android Developer is to **migrate all third party services to the Firebase platform**.
-
-**This repository is ready to build the application, pass the checkstyle and your tests in Travis-CI environments.**
-
-
-Our recommendation for this exercise is:
-
-  * Before starting
-    1. Fork this repository.
-    2. Checkout `migration-start` branch.
-    3. Execute the application, explore it manually and make yourself familiar with the code.
-
-  * To help you get started, these is the recommended order to migrate services:
-
-    1. Analytics
-    2. Authentication
-    3. Crash Reporting
-    4. Push notifications
-    5. A / B Testing
-    6. Cloud Test Lab
 
 [karumilogo]: https://cloud.githubusercontent.com/assets/858090/11626547/e5a1dc66-9ce3-11e5-908d-537e07e82090.png
 [espresso]: https://google.github.io/android-testing-support-library/docs/
 [dagger2]: http://google.github.io/dagger/
 [testDoubles]: http://www.martinfowler.com/bliki/TestDouble.html
 [applicationScreencast]: https://github.com/malmstein/KataSuperHeroesAndroid/blob/master/art/ApplicationScreencast.gif
+[loginActivityScreenshot]: https://github.com/malmstein/firebase-migration-workshop/blob/migration_finish/art/login.png
 [mainActivityScreenshot]: https://github.com/malmstein/KataSuperHeroesAndroid/blob/master/art/MainActivityScreenshot.png
 [superHeroDetailActivityScreenshot]: https://github.com/malmstein/KataSuperHeroesAndroid/blob/master/art/SuperHeroDetailActivityScreenshot.png
 [androidTestingDocumentation]: https://google.github.io/android-testing-support-library
