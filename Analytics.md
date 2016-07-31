@@ -1,6 +1,8 @@
-## Migrate from Mixpanel
+# Migrate from Mixpanel
 
-Start by **injecting** the `MixpanelTracking` into the `Presenters` and track some events like Login, List clicked, etc...
+The start implementation is using Mixpanel to track basic analytics. The aim of this part is to start abstracting the implementation of the project away from a tool, using Interfaces to provide access to the service. At the end of this step we will be able to change from Mixpanel to Firebase and viceversa with one single line of code change.
+
+## Start by injecting the `MixpanelTracking` into the `Presenters` and track some events like Login, List clicked, etc...
 
 ```java
 @Inject
@@ -23,7 +25,7 @@ private void setupLogin() {
 }
 ```
 
-Add an **interface** for the Analytics tracking
+## Add an interface for the Analytics tracking
 
 ```java
 public interface AnalyticsTracking {
@@ -37,11 +39,11 @@ public AnalyticsTracking provideAnalytics(Context context) {
 }
 ```
 
-Create a **Firebase** project
+## Create a Firebase project
 
 Visit the [Firebase Console](https://console.firebase.google.com) and follow the instructions to create a new project. Import the Core dependencies
 
-Create FirebaseAnalytics
+## Create FirebaseAnalytics
 
 ```java
 public class FirebaseTracking implements AnalyticsTracking{
@@ -61,7 +63,7 @@ public class FirebaseTracking implements AnalyticsTracking{
 }
 ```
 
-**Inject** the new Firebase Analytics, for example:
+## Inject the new Firebase Analytics, for example:
 
 ```java
 @Inject
@@ -84,7 +86,7 @@ private void setupLogin() {
 }
 ```
 
-Run the application and **enable the logs** before tracking events:
+## Run the application and enable the logs before tracking events:
 
 ```bash
 adb shell setprop log.tag.FA VERBOSE
