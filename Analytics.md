@@ -39,7 +39,7 @@ public AnalyticsTracking provideAnalytics(Context context) {
 
 Create a **Firebase** project
 
-Visit the [Firebase Console](https://console.firebase.google.com), follow the instructions and import the Firebase core dependencies.
+Visit the [Firebase Console](https://console.firebase.google.com) and follow the instructions to create a new project. Import the Core dependencies
 
 Create FirebaseAnalytics
 
