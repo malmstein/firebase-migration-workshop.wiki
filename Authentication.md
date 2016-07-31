@@ -31,7 +31,11 @@ SuperHeroLoginPresenter
             }
         };
     }
+```
 
+The `View` needs to tell the `Presenter that the Twitter session needs to be handled. This is a good place to track successful / failed logins
+
+```java
     public void handleTwitterSession(TwitterSession session) {
         AuthCredential credential = TwitterAuthProvider.getCredential(
                 session.getAuthToken().token,
@@ -51,7 +55,11 @@ SuperHeroLoginPresenter
                     }
                 });
     }
+```
 
+As per Firebase documentation, don't forget to add the `AuthStateListener`
+
+```java
     public void onStart() {
         firebaseAuth.addAuthStateListener(authStateListener);
     }
