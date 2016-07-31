@@ -31,5 +31,29 @@ SuperHeroLoginPresenter
             }
         };
     }
+
+    public void handleTwitterSession(TwitterSession session) {
+        AuthCredential credential = TwitterAuthProvider.getCredential(
+                session.getAuthToken().token,
+                session.getAuthToken().secret);
+
+        firebaseAuth.signInWithCredential(credential)
+                .addOnCompleteListener(new OnCompleteListener<AuthResult>() {
+                    @Override
+                    public void onComplete(@NonNull Task<AuthResult> task) {
+                        if (task.isSuccessful()) {
+                            analyticsTracking.trackEvent("login succesful");
+                            getView().openSuperHeroesScreen();
+                        } else {
+                            analyticsTracking.trackEvent("login failure");
+                            getView().showWrongCredentials();
+                        }
+                    }
+                });
+    }
+
+    public void onStart() {
+        firebaseAuth.addAuthStateListener(authStateListener);
+    }
 ```
 
