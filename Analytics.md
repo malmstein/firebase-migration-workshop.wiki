@@ -8,7 +8,7 @@ Track some events like Login, List clicked, etc...
 analyticsTracking.trackEvent("Login @username");
 ```
 
-Add an interface for the Analytics tracking"
+Add an interface for the Analytics tracking
 
 ```java
 public interface AnalyticsTracking {
@@ -22,17 +22,60 @@ public AnalyticsTracking provideAnalytics(Context context) {
 }
 ```
 
-### Start by injecting the `MixpanelTracking` into the `Presenters`
+Create a Firebase project
 
-    1. Start by injecting the `MixpanelTracking` into the `Presenters`
-    2. Track some events like Login, List clicked, etc...
-    3. Create Analytics interface
-    4. Provide Analytics interface in MainModule
-    5. Add Firebase Core Dependencies
-    6. Create FirebaseAnalytics
-    7. Replace MixPanel Analytics with FirebaseAnalytics
-    8. Replace Mixpanel Analytics tracking with Analytics tracking in Presenters
-    9. Run app
-    10. Check logs
+Visit the [Firebase website](firebase.google.com), follow the instructions and import the Firebase core dependencies.
+
+Create FirebaseAnalytics
+
+```java
+public class FirebaseTracking implements AnalyticsTracking{
+
+    private FirebaseAnalytics firebaseAnalytics;
+
+    @Inject
+    public FirebaseTracking(Context context) {
+        this.firebaseAnalytics = FirebaseAnalytics.getInstance(context);
+    }
+
+    @Override
+    public void trackEvent(String eventName) {
+        firebaseAnalytics.logEvent(eventName, null);
+    }
+
+}
+```
+
+Inject the new Firebase Analytics, for example:
+
+```java
+@Inject
+AnalyticsTracking tracking;
+
+private void setupLogin() {
+   loginButton.setCallback(new Callback<TwitterSession>() {
+       @Override
+       public void success(Result<TwitterSession> result) {
+           tracking.trackEvent("login successful");
+           SuperHeroesActivity.open(SuperHeroesLoginActivity.this);
+       }
+
+       @Override
+       public void failure(TwitterException exception) {
+           tracking.trackEvent("login failure");
+           Snackbar.make(loginButton, exception.getLocalizedMessage(), Snackbar.LENGTH_LONG).show();
+       }
+   });
+}
+```
+
+Run the application and enable the logs before tracking events:
+
+```bash
+adb shell setprop log.tag.FA VERBOSE
+adb shell setprop log.tag.FA-SVC VERBOSE
+adb logcat -v time -s FA FA-SVC
+```
+
 
 
