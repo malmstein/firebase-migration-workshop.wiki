@@ -1,6 +1,6 @@
 ## Migrate from Mixpanel
 
-**Start by injecting the `MixpanelTracking` into the `Presenters` and track some events like Login, List clicked, etc...**
+Start by **injecting** the `MixpanelTracking` into the `Presenters` and track some events like Login, List clicked, etc...
 
 ```java
 @Inject
