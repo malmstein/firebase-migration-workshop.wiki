@@ -23,7 +23,7 @@ private void setupLogin() {
 }
 ```
 
-Add an interface for the Analytics tracking
+Add an **interface** for the Analytics tracking
 
 ```java
 public interface AnalyticsTracking {
@@ -37,7 +37,7 @@ public AnalyticsTracking provideAnalytics(Context context) {
 }
 ```
 
-Create a Firebase project
+Create a **Firebase** project
 
 Visit the [Firebase website](firebase.google.com), follow the instructions and import the Firebase core dependencies.
 
@@ -61,7 +61,7 @@ public class FirebaseTracking implements AnalyticsTracking{
 }
 ```
 
-Inject the new Firebase Analytics, for example:
+**Inject** the new Firebase Analytics, for example:
 
 ```java
 @Inject
@@ -84,7 +84,7 @@ private void setupLogin() {
 }
 ```
 
-Run the application and enable the logs before tracking events:
+Run the application and **enable the logs** before tracking events:
 
 ```bash
 adb shell setprop log.tag.FA VERBOSE
