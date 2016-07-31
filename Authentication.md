@@ -5,3 +5,6 @@ The 'migration-start' branch is using Twitter to handle authentication. We are g
 twitter picture
 
 - Import Firebase Auth Dependencies
+ 
+You either use [Firebase UI Auth](https://github.com/firebase/FirebaseUI-Android) or handle the Twitter login [manually](https://firebase.google.com/docs/auth/android/twitter-login)
+
